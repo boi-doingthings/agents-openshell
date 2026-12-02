@@ -1,0 +1,7 @@
+/nemoclaw-community/
+/receipts/
+.env
+.env.*
+*.log
+*.safetensors
+__pycache__/

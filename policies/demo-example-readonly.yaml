@@ -1,0 +1,17 @@
+preset:
+  name: vl-example-readonly
+  description: "Presenter exercise for GET and HEAD on the Example Domain home page"
+network_policies:
+  vl-example-readonly:
+    name: vl-example-readonly
+    endpoints:
+      - host: example.com
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow: { method: GET, path: "/" }
+          - allow: { method: HEAD, path: "/" }
+    binaries:
+      - { path: /usr/bin/curl }
+      - { path: /usr/bin/python3 }

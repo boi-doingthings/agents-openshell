@@ -1,0 +1,28 @@
+preset:
+  name: vl-nvidia-docs-readonly
+  description: "Read-only access to the official CUDA Toolkit release sources for the NV Tech Assistant demo"
+network_policies:
+  vl-nvidia-docs-readonly:
+    name: vl-nvidia-docs-readonly
+    endpoints:
+      - host: docs.nvidia.com
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow: { method: GET, path: "/cuda/" }
+          - allow: { method: HEAD, path: "/cuda/" }
+          - allow: { method: GET, path: "/cuda/cuda-toolkit-release-notes/index.html" }
+          - allow: { method: HEAD, path: "/cuda/cuda-toolkit-release-notes/index.html" }
+      - host: developer.nvidia.com
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow: { method: GET, path: "/cuda-downloads" }
+          - allow: { method: GET, path: "/cuda-toolkit" }
+          - allow: { method: GET, path: "/cuda/toolkit" }
+          - allow: { method: GET, path: "/cuda-toolkit-archive" }
+    binaries:
+      - { path: /usr/bin/curl }
+      - { path: /usr/local/bin/node }
